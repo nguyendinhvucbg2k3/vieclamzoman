@@ -5,7 +5,7 @@
 
 (function () {
   const ADMIN_CRED_SHA256 = "e3941dc5c59f312566cc101b2ccbeb49e263917e5761ad3bcce4a4281c7e52a1";
-  const STORAGE_KEY_JOBS = "zoman_jobs_data_v1";
+  const STORAGE_KEY_JOBS = "zoman_jobs_data_v2";
   const STORAGE_KEY_WEBHOOK = "zoman_sheet_webhook_v1";
   const SESSION_KEY_ADMIN = "zoman_admin_session_v1";
 
@@ -341,7 +341,7 @@
     const pool = getPublicOrAdminJobs();
     let flagships = pool
       .filter((j) => j.isKeyProject)
-      .sort((a, b) => (a.keyRank || 99) - (b.keyRank || 99))
+      .sort((a, b) => (a.flagshipRank || a.keyRank || 99) - (b.flagshipRank || b.keyRank || 99))
       .slice(0, 3);
 
     if (flagships.length === 0) {
@@ -456,7 +456,7 @@
       jobsGrid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3 style="font-size:18px; margin-bottom:6px;">Không tìm thấy nhà máy khớp bộ lọc hiện tại</h3>
-          <p style="font-size:14px; color:var(--gray-500); margin-bottom:14px;">Bạn có thể xóa bộ lọc để xem toàn bộ dự án hoặc gọi trực tiếp 0327.100.868 để được tư vấn theo khu vực mong muốn.</p>
+          <p style="font-size:14px; color:var(--gray-500); margin-bottom:14px;">Bạn có thể xóa bộ lọc để xem toàn bộ dự án hoặc gọi trực tiếp 0325.515.068 để được tư vấn theo khu vực mong muốn.</p>
           <button type="button" id="reset-filters-btn" class="btn btn-primary">Xem lại tất cả nhà máy</button>
         </div>
       `;
@@ -529,7 +529,7 @@
   }
 
   function renderSummaryTable() {
-    const pool = getPublicOrAdminJobs();
+    const pool = [...getPublicOrAdminJobs()].sort((a, b) => (a.keyRank || 99) - (b.keyRank || 99));
     summaryTableBody.innerHTML = pool
       .map(
         (job) => `
@@ -992,9 +992,7 @@
         await postToGoogleSheet({
           action: "submitLead",
           fullName: "[TEST KẾT NỐI WEBSITE]",
-          phone: "0327100868",
-          birthYear: "1998",
-          hometown: "Bắc Ninh",
+          phone: "0325515068",
           factoryName: "NEWWING BẮC GIANG (Kiểm tra liên kết)",
           area: "KCN Vân Trung (Bắc Giang)",
           note: "Dòng kiểm tra tự động từ nút Test Admin",
@@ -1017,10 +1015,10 @@
       }
       localStorage.setItem(STORAGE_KEY_WEBHOOK, val);
       SITE_CONFIG.googleSheetWebhookUrl = val;
-      showSheetStatus(true, "⏳ Đang đồng bộ danh sách 11 nhà máy lên tab <code>CauHinhDuAn</code>...");
+      showSheetStatus(true, "⏳ Đang đồng bộ danh sách 10 nhà máy lên tab <code>CauHinhDuAn</code>...");
       try {
         await postToGoogleSheet({ action: "saveJobs", jobs: jobsList });
-        showSheetStatus(true, "✓ <strong>Đã đồng bộ toàn bộ 11 nhà máy lên tab <code>CauHinhDuAn</code>!</strong>");
+        showSheetStatus(true, "✓ <strong>Đã đồng bộ toàn bộ 10 nhà máy lên tab <code>CauHinhDuAn</code>!</strong>");
       } catch (err) {
         showSheetStatus(false, "Đồng bộ thất bại: " + esc(err && err.message || String(err)));
       }
@@ -1277,7 +1275,7 @@
 
   // Reset to original defaults
   adminResetBtn.addEventListener("click", async () => {
-    if (!confirm("Khôi phục toàn bộ mức thưởng của 11 nhà máy về dữ liệu gốc ban đầu?")) return;
+    if (!confirm("Khôi phục toàn bộ mức thưởng của 10 nhà máy về dữ liệu gốc ban đầu?")) return;
     jobsList = JSON.parse(JSON.stringify(DEFAULT_JOBS));
     localStorage.removeItem(STORAGE_KEY_JOBS);
     await persistJobsData("Khôi phục dữ liệu gốc");
@@ -1389,8 +1387,6 @@
 
     const fullName = form.querySelector('[name="fullName"]').value.trim();
     const phone = form.querySelector('[name="phone"]').value.trim();
-    const birthYear = form.querySelector('[name="birthYear"]').value.trim();
-    const hometown = form.querySelector('[name="hometown"]').value.trim();
     const factoryId = form.querySelector('[name="factoryId"]').value;
     const note = form.querySelector('[name="note"]').value.trim();
 
@@ -1399,7 +1395,7 @@
 
     if (!validatePhone(phone)) {
       statusBox.classList.add("show", "error");
-      statusBox.textContent = "Số điện thoại chưa đúng định dạng (VD: 0327100868). Vui lòng kiểm tra lại để nhân sự Zô Man liên hệ được với bạn.";
+      statusBox.textContent = "Số điện thoại chưa đúng định dạng (VD: 0325515068). Vui lòng kiểm tra lại để nhân sự Zô Man liên hệ được với bạn.";
       return;
     }
 
@@ -1408,8 +1404,6 @@
       action: "submitLead",
       fullName,
       phone,
-      birthYear,
-      hometown,
       factoryName: selectedJob ? `${selectedJob.name} (${selectedJob.totalBonusText})` : "Chưa chọn / Cần Zô Man tư vấn",
       area: selectedJob ? `${selectedJob.industrialPark} (${selectedJob.province})` : "",
       note,
@@ -1432,7 +1426,7 @@
       statusBox.innerHTML = `
         <strong>Đăng ký thành công!</strong> Cảm ơn <strong>${esc(fullName)}</strong> đã gửi thông tin ứng tuyển <strong>${esc(payload.factoryName)}</strong>.<br>
         Nhân sự Zô Man sẽ gọi lại số <strong>${esc(phone)}</strong> trong thời gian sớm nhất. Bạn có thể nhắn Zalo ngay:
-        <a href="${esc(SITE_CONFIG.zaloUrl)}" target="_blank" rel="noopener" style="color:var(--zalo); text-decoration:underline; font-weight:800;">Zalo 0327.100.868</a>
+        <a href="${esc(SITE_CONFIG.zaloUrl)}" target="_blank" rel="noopener" style="color:var(--zalo); text-decoration:underline; font-weight:800;">Zalo 0325.515.068</a>
       `;
       form.reset();
     } catch (err) {
@@ -1444,7 +1438,7 @@
       } catch (e) {}
 
       statusBox.classList.add("show", "error");
-      statusBox.innerHTML = `Chưa gửi được vào Google Sheet (${esc(err && err.message ? err.message : "Lỗi mạng")}). Vui lòng gọi hoặc nhắn Zalo trực tiếp <a href="${esc(SITE_CONFIG.zaloUrl)}" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:800;">0327.100.868</a> để được xếp lịch ngay.`;
+      statusBox.innerHTML = `Chưa gửi được vào Google Sheet (${esc(err && err.message ? err.message : "Lỗi mạng")}). Vui lòng gọi hoặc nhắn Zalo trực tiếp <a href="${esc(SITE_CONFIG.zaloUrl)}" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:800;">0325.515.068</a> để được xếp lịch ngay.`;
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalBtnText;
