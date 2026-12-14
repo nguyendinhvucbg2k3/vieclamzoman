@@ -5,7 +5,7 @@
 
 (function () {
   const ADMIN_CRED_SHA256 = "e3941dc5c59f312566cc101b2ccbeb49e263917e5761ad3bcce4a4281c7e52a1";
-  const STORAGE_KEY_JOBS = "zoman_jobs_data_v2";
+  const STORAGE_KEY_JOBS = "zoman_jobs_data_v3_1412";
   const STORAGE_KEY_WEBHOOK = "zoman_sheet_webhook_v1";
   const SESSION_KEY_ADMIN = "zoman_admin_session_v1";
 
@@ -79,11 +79,13 @@
 
   const PANO_BY_ID = {
     "newwing": "assets/factories/pano_newwing.jpg",
+    "luxshare": "assets/factories/pano_luxshare_qc.jpg",
     "luxshare-qc": "assets/factories/pano_luxshare_qc.jpg",
     "luxshare-vt": "assets/factories/pano_luxshare_vt.jpg",
     "lens": "assets/factories/pano_lens.jpg",
     "sunwoda": "assets/factories/pano_sunwoda.jpg",
     "shunyun": "assets/factories/pano_shunyun.jpg",
+    "fukang": "assets/factories/pano_fukang.jpg",
     "goertek": "assets/factories/pano_goertek.jpg",
     "fushan": "assets/factories/pano_fushan.jpg",
     "fii": "assets/factories/pano_fii.jpg",
@@ -659,6 +661,17 @@
         </table>
       </div>
 
+      ${
+        Array.isArray(job.benefits) && job.benefits.length > 0
+          ? `<div style="background:#FFF8F6; border:1px solid #F3D1CE; border-radius:14px; padding:14px 16px;">
+              <h4 style="font-size:14.5px; font-weight:800; margin-bottom:8px; text-transform:uppercase; color:var(--red);">Chế độ đãi ngộ &amp; Thu nhập</h4>
+              <ul style="margin:0; padding-left:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px 18px; font-size:13.5px; font-weight:600; color:var(--ink);">
+                ${job.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}
+              </ul>
+            </div>`
+          : ""
+      }
+
       <div style="background:var(--gray-100); border-radius:14px; padding:14px 16px; font-size:13.5px;">
         <strong>Quyền lợi hỗ trợ miễn phí 0đ:</strong> Tư vấn thủ tục hồ sơ • Xe đưa đón phỏng vấn • Hỗ trợ tìm kiếm chỗ ở gần khu công nghiệp (Ký túc xá / Nhà trọ tùy chính sách từng nhà máy).
       </div>
@@ -763,7 +776,7 @@
         const res = await fetch(url, { method: "GET", mode: "cors", credentials: "omit" });
         if (res.ok) {
           const json = await res.json();
-          if (json && Array.isArray(json.jobs) && json.jobs.length > 0) {
+          if (json && Array.isArray(json.jobs) && json.jobs.length > 0 && json.jobs.some((j) => Array.isArray(j.benefits) && j.benefits.length > 0)) {
             jobsList = upgradeLegacyImages(json.jobs);
             localStorage.setItem(STORAGE_KEY_JOBS, JSON.stringify(jobsList));
             renderAllSections();
@@ -1015,10 +1028,10 @@
       }
       localStorage.setItem(STORAGE_KEY_WEBHOOK, val);
       SITE_CONFIG.googleSheetWebhookUrl = val;
-      showSheetStatus(true, "⏳ Đang đồng bộ danh sách 10 nhà máy lên tab <code>CauHinhDuAn</code>...");
+        showSheetStatus(true, "⏳ Đang đồng bộ danh sách " + jobsList.length + " nhà máy lên tab <code>CauHinhDuAn</code>...");
       try {
         await postToGoogleSheet({ action: "saveJobs", jobs: jobsList });
-        showSheetStatus(true, "✓ <strong>Đã đồng bộ toàn bộ 10 nhà máy lên tab <code>CauHinhDuAn</code>!</strong>");
+        showSheetStatus(true, "✓ <strong>Đã đồng bộ toàn bộ " + jobsList.length + " nhà máy lên tab <code>CauHinhDuAn</code>!</strong>");
       } catch (err) {
         showSheetStatus(false, "Đồng bộ thất bại: " + esc(err && err.message || String(err)));
       }
@@ -1275,7 +1288,7 @@
 
   // Reset to original defaults
   adminResetBtn.addEventListener("click", async () => {
-    if (!confirm("Khôi phục toàn bộ mức thưởng của 10 nhà máy về dữ liệu gốc ban đầu?")) return;
+    if (!confirm("Khôi phục toàn bộ mức thưởng của " + DEFAULT_JOBS.length + " nhà máy về dữ liệu gốc ban đầu?")) return;
     jobsList = JSON.parse(JSON.stringify(DEFAULT_JOBS));
     localStorage.removeItem(STORAGE_KEY_JOBS);
     await persistJobsData("Khôi phục dữ liệu gốc");

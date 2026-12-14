@@ -1,6 +1,6 @@
 /**
  * CẤU HÌNH & DỮ LIỆU CHÍNH THỨC — VIỆC LÀM ZÔ MAN
- * Đã đồng bộ danh sách 10 dự án & Hotline/Zalo 0325.515.068
+ * Cập nhật chính sách thưởng & chế độ đãi ngộ mới nhất (Zô Man_ Thưởng 2 — 14/12)
  */
 
 const SITE_CONFIG = {
@@ -17,6 +17,7 @@ const SITE_CONFIG = {
   "legalRep": "ĐỖ ĐÌNH THÁI",
   "workingHours": "08:00 - 19:00 (Thứ 2 - Chủ nhật)",
   "googleSheetWebhookUrl": "https://script.google.com/macros/s/AKfycbxzWidPWq2aJTh_QpcVxEH6xH53YwF5Q2YenzORWFpFeVDBaLt8kMdiLKYRXvj0twA/exec",
+  "googleSheetViewUrl": "https://docs.google.com/spreadsheets/d/1R8ZmJuaor4k-H2NXbdlhY4U-nKHv5lAdPgbRfDa73Z4/edit?gid=900550886#gid=900550886",
   "facebookUrl": "",
   "tiktokUrl": ""
 };
@@ -33,166 +34,117 @@ const JOBS_DATA = [
     "isKeyProject": true,
     "isHidden": false,
     "keyRank": 1,
-    "badge": "Trọng điểm #1",
-    "totalBonus": 9000000,
-    "totalBonusText": "9.000.000đ",
-    "factoryBonus": 6000000,
-    "factoryBonusText": "6.000.000đ",
-    "factoryDuration": "3 tháng",
-    "zomanBonus": 3000000,
-    "zomanBonusText": "3.000.000đ",
-    "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
+    "flagshipRank": 1,
+    "badge": "Trọng điểm #1 • 15TR",
+    "totalBonus": 15000000,
+    "totalBonusText": "15.000.000đ",
+    "factoryBonus": 10000000,
+    "factoryBonusText": "10.000.000đ",
+    "factoryDuration": "78 công",
+    "zomanBonus": 5000000,
+    "zomanBonusText": "5.000.000đ",
+    "zomanDuration": "60 công",
+    "effectiveDate": "Áp dụng từ 14/12",
     "image": "assets/factories/pano_newwing.jpg",
-    "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
+    "condition": "Chi trả theo mốc ngày công thực tế (10 - 20 - 30 - 52 - 60 - 78 công) và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Dự án trọng điểm",
-      "Việc ổn định",
-      "Ký túc xá / Xe đưa đón"
+      "Thu nhập 9 - 14TR",
+      "Lương CB 5.7TR",
+      "KTX & Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Tiền ăn: 1.170.000 VNĐ",
+      "Thâm niên: 200.000 - 500.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Có kí túc xá, xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
-        "label": "Tháng 1",
-        "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày kể từ ngày ký hợp đồng",
-        "total": "3.000.000"
+        "label": "10 – 30 công",
+        "factory": "5.000.000",
+        "zoman": "10 công: 500.000 • 20 công: 1.000.000 • 30 công: 1.000.000",
+        "total": "7.500.000"
       },
       {
-        "label": "Tháng 2",
-        "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 02)",
-        "total": "3.000.000"
+        "label": "52 – 60 công",
+        "factory": "3.000.000",
+        "zoman": "60 công: 2.500.000",
+        "total": "5.500.000"
       },
       {
-        "label": "Tháng 3",
+        "label": "78 công",
         "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 03)",
-        "total": "3.000.000"
+        "zoman": "—",
+        "total": "2.000.000"
       }
-    ],
-    "flagshipRank": 1
+    ]
   },
   {
-    "id": "luxshare-qc",
-    "name": "LUXSHARE QUANG CHÂU 1, 2, 3",
-    "shortName": "LUXSHARE QC 1,2,3",
-    "groupName": "Luxshare-ICT Việt Nam",
+    "id": "luxshare",
+    "name": "LUXSHARE VT & QC",
+    "shortName": "LUXSHARE VT & QC",
+    "groupName": "Luxshare-ICT Việt Nam (Vân Trung & Quang Châu)",
     "province": "Bắc Giang",
-    "industrialPark": "KCN Quang Châu",
+    "industrialPark": "KCN Vân Trung & Quang Châu",
     "role": "Công nhân sản xuất",
     "isKeyProject": true,
+    "isHidden": false,
     "keyRank": 2,
-    "badge": "Trọng điểm #2",
-    "totalBonus": 13000000,
-    "totalBonusText": "13.000.000đ",
+    "flagshipRank": 2,
+    "badge": "Trọng điểm #2 • 15TR",
+    "totalBonus": 15000000,
+    "totalBonusText": "15.000.000đ",
     "factoryBonus": 10000000,
     "factoryBonusText": "10.000.000đ",
-    "factoryDuration": "5 tháng",
-    "zomanBonus": 3000000,
-    "zomanBonusText": "3.000.000đ",
-    "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 30/11",
+    "factoryDuration": "78 công",
+    "zomanBonus": 5000000,
+    "zomanBonusText": "5.000.000đ",
+    "zomanDuration": "60 công",
+    "effectiveDate": "Áp dụng từ 14/12",
     "image": "assets/factories/pano_luxshare_qc.jpg",
-    "condition": "Thưởng cộng dồn mốc 26-52-78 trong 100 ngày từ lúc đào tạo (còn làm việc mới nhận thưởng).",
+    "condition": "Chi trả theo mốc ngày công thực tế (10 - 20 - 30 - 52 - 60 - 78 công) và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Dự án trọng điểm",
-      "Tuyển số lượng lớn",
-      "KCN Quang Châu"
+      "Thu nhập 9 - 14TR",
+      "Phụ cấp 2.47TR",
+      "KTX & Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Phụ cấp: 2.470.000 VNĐ",
+      "Nhà ở: 500.000 VNĐ",
+      "Chuyên cần: 400.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Thâm niên: 200.000 - 500.000 VNĐ",
+      "Tiền ăn: 1.170.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Có kí túc xá, xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
-        "label": "Tháng 1",
-        "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày kể từ ngày ký hợp đồng",
-        "total": "3.000.000"
+        "label": "10 – 30 công",
+        "factory": "4.000.000",
+        "zoman": "10 công: 500.000 • 20 công: 1.000.000 • 30 công: 1.000.000",
+        "total": "6.500.000"
       },
       {
-        "label": "Tháng 2",
-        "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 02)",
-        "total": "3.000.000"
+        "label": "52 – 60 công",
+        "factory": "3.000.000",
+        "zoman": "60 công: 2.500.000",
+        "total": "5.500.000"
       },
       {
-        "label": "Tháng 3",
-        "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 03)",
-        "total": "3.000.000"
-      },
-      {
-        "label": "Tháng 4",
-        "factory": "2.000.000",
+        "label": "78 công",
+        "factory": "3.000.000",
         "zoman": "—",
-        "total": "2.000.000"
-      },
-      {
-        "label": "Tháng 5",
-        "factory": "2.000.000",
-        "zoman": "—",
-        "total": "2.000.000"
+        "total": "3.000.000"
       }
-    ],
-    "flagshipRank": 2
-  },
-  {
-    "id": "luxshare-vt",
-    "name": "LUXSHARE VÂN TRUNG",
-    "shortName": "LUXSHARE VT",
-    "groupName": "Luxshare-ICT (KCN Vân Trung)",
-    "province": "Bắc Giang",
-    "industrialPark": "KCN Vân Trung",
-    "role": "Công nhân sản xuất",
-    "isKeyProject": true,
-    "keyRank": 3,
-    "badge": "Trọng điểm • Thưởng 7 ngày",
-    "totalBonus": 12000000,
-    "totalBonusText": "12.000.000đ",
-    "factoryBonus": 10000000,
-    "factoryBonusText": "10.000.000đ",
-    "factoryDuration": "5 tháng",
-    "zomanBonus": 2000000,
-    "zomanBonusText": "2.000.000đ",
-    "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
-    "image": "assets/factories/pano_luxshare_vt.jpg",
-    "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
-    "tags": [
-      "Dự án trọng điểm",
-      "Đủ 7 ngày công thưởng ngay 500k",
-      "KCN Vân Trung"
-    ],
-    "breakdown": [
-      {
-        "label": "Tháng 1",
-        "factory": "2.000.000",
-        "zoman": "500.000 khi đủ 7 ngày công + 500.000 sau 30 ngày ký HĐ",
-        "total": "3.000.000"
-      },
-      {
-        "label": "Tháng 2",
-        "factory": "2.000.000",
-        "zoman": "500.000 sau 30 ngày tiếp theo (tháng thứ 02)",
-        "total": "2.500.000"
-      },
-      {
-        "label": "Tháng 3",
-        "factory": "2.000.000",
-        "zoman": "500.000 sau 30 ngày tiếp theo (tháng thứ 03)",
-        "total": "2.500.000"
-      },
-      {
-        "label": "Tháng 4",
-        "factory": "2.000.000",
-        "zoman": "—",
-        "total": "2.000.000"
-      },
-      {
-        "label": "Tháng 5",
-        "factory": "2.000.000",
-        "zoman": "—",
-        "total": "2.000.000"
-      }
-    ],
-    "flagshipRank": 4
+    ]
   },
   {
     "id": "lens",
@@ -204,91 +156,184 @@ const JOBS_DATA = [
     "role": "Công nhân sản xuất",
     "isKeyProject": true,
     "isHidden": false,
-    "keyRank": 4,
-    "badge": "Trọng điểm #3",
+    "keyRank": 3,
+    "flagshipRank": 3,
+    "badge": "Trọng điểm #3 • 13TR",
     "totalBonus": 13000000,
     "totalBonusText": "13.000.000đ",
     "factoryBonus": 10000000,
     "factoryBonusText": "10.000.000đ",
-    "factoryDuration": "3 tháng",
+    "factoryDuration": "78 công",
     "zomanBonus": 3000000,
     "zomanBonusText": "3.000.000đ",
-    "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 30/11",
+    "zomanDuration": "78 công",
+    "effectiveDate": "Áp dụng từ 07/12",
     "image": "assets/factories/pano_lens.jpg",
-    "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
+    "condition": "Chi trả theo các mốc 26 - 52 - 78 công và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Dự án trọng điểm",
-      "Tháng 1 thưởng 5TR",
-      "Nhận thưởng nhanh 3 tháng"
+      "Thu nhập 9 - 14TR",
+      "26 công thưởng 5TR",
+      "Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Phòng sạch: 100.000 VNĐ",
+      "Công đoạn: 100.000 VNĐ",
+      "Thâm niên: 200.000 - 700.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
-        "label": "Tháng 1",
+        "label": "26 công",
         "factory": "4.000.000",
-        "zoman": "1.000.000 sau 30 ngày kể từ ngày ký hợp đồng",
+        "zoman": "1.000.000",
         "total": "5.000.000"
       },
       {
-        "label": "Tháng 2",
+        "label": "52 công",
         "factory": "3.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 02)",
+        "zoman": "1.000.000",
         "total": "4.000.000"
       },
       {
-        "label": "Tháng 3",
+        "label": "78 công",
         "factory": "3.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 03)",
+        "zoman": "1.000.000",
         "total": "4.000.000"
       }
-    ],
-    "flagshipRank": 3
+    ]
   },
   {
     "id": "shunyun",
     "name": "SHUNYUN BẮC GIANG",
     "shortName": "SHUNYUN",
-    "groupName": "Nhà máy Shunyun Bắc Giang",
+    "groupName": "Công ty TNHH Công nghệ Shunyun Bắc Giang",
     "province": "Bắc Giang",
-    "industrialPark": "Bắc Giang",
+    "industrialPark": "KCN Quang Châu, Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
-    "keyRank": 5,
-    "badge": "Thưởng nhanh 3 tháng • 16TR",
-    "totalBonus": 16000000,
-    "totalBonusText": "16.000.000đ",
+    "isHidden": false,
+    "keyRank": 4,
+    "badge": "Thưởng cao nhất • 18TR",
+    "totalBonus": 18000000,
+    "totalBonusText": "18.000.000đ",
     "factoryBonus": 13000000,
     "factoryBonusText": "13.000.000đ",
-    "factoryDuration": "3 tháng",
-    "zomanBonus": 3000000,
-    "zomanBonusText": "3.000.000đ",
+    "factoryDuration": "78 công",
+    "zomanBonus": 5000000,
+    "zomanBonusText": "5.000.000đ",
+    "zomanDuration": "78 công",
+    "effectiveDate": "Áp dụng từ 14/12",
+    "image": "assets/factories/pano_shunyun.jpg",
+    "condition": "Chi trả theo các mốc 26 - 52 - 78 công và còn đi làm đến ngày nhận thưởng.",
+    "tags": [
+      "26 công thưởng 7TR",
+      "Lương CB 5.85TR",
+      "Phòng sạch 800K"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.850.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Thâm niên: 300.000 - 1.000.000 VNĐ",
+      "Tiền ăn: 1.222.000 VNĐ",
+      "Phòng sạch: 800.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí"
+    ],
+    "breakdown": [
+      {
+        "label": "26 công",
+        "factory": "5.000.000",
+        "zoman": "2.000.000",
+        "total": "7.000.000"
+      },
+      {
+        "label": "52 công",
+        "factory": "4.000.000",
+        "zoman": "1.000.000",
+        "total": "5.000.000"
+      },
+      {
+        "label": "78 công",
+        "factory": "4.000.000",
+        "zoman": "2.000.000",
+        "total": "6.000.000"
+      }
+    ]
+  },
+  {
+    "id": "sunwoda",
+    "name": "SUNWODA BẮC GIANG",
+    "shortName": "SUNWODA",
+    "groupName": "Công ty TNHH Sunwoda Việt Nam",
+    "province": "Bắc Giang",
+    "industrialPark": "KCN Vân Trung / Bắc Giang",
+    "role": "Công nhân sản xuất",
+    "isKeyProject": false,
+    "isHidden": false,
+    "keyRank": 5,
+    "badge": "Thưởng cao nhất • 18TR",
+    "totalBonus": 18000000,
+    "totalBonusText": "18.000.000đ",
+    "factoryBonus": 14000000,
+    "factoryBonusText": "14.000.000đ",
+    "factoryDuration": "5 tháng",
+    "zomanBonus": 4000000,
+    "zomanBonusText": "4.000.000đ",
     "zomanDuration": "3 tháng",
     "effectiveDate": "Áp dụng từ 12/11",
-    "image": "assets/factories/pano_shunyun.jpg",
+    "image": "assets/factories/pano_sunwoda.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
       "Tháng 1 thưởng 6TR",
-      "Nhận đủ sau 3 tháng",
-      "Tuyển gấp"
+      "Lương CB 5.8TR",
+      "Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.800.000 VNĐ",
+      "Phụ cấp: 1.500.000 VNĐ",
+      "Hiệu suất: 400.000 - 1.400.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
         "label": "Tháng 1",
-        "factory": "5.000.000",
-        "zoman": "1.000.000 sau 30 ngày kể từ ngày ký hợp đồng",
+        "factory": "4.000.000",
+        "zoman": "2.000.000",
         "total": "6.000.000"
       },
       {
         "label": "Tháng 2",
-        "factory": "4.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 02)",
-        "total": "5.000.000"
+        "factory": "3.000.000",
+        "zoman": "1.000.000",
+        "total": "4.000.000"
       },
       {
         "label": "Tháng 3",
-        "factory": "4.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 03)",
-        "total": "5.000.000"
+        "factory": "3.000.000",
+        "zoman": "1.000.000",
+        "total": "4.000.000"
+      },
+      {
+        "label": "Tháng 4",
+        "factory": "2.000.000",
+        "zoman": "—",
+        "total": "2.000.000"
+      },
+      {
+        "label": "Tháng 5",
+        "factory": "2.000.000",
+        "zoman": "—",
+        "total": "2.000.000"
       }
     ]
   },
@@ -301,48 +346,120 @@ const JOBS_DATA = [
     "industrialPark": "KCN Quang Châu / Đình Trám",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
+    "isHidden": false,
     "keyRank": 6,
-    "badge": "Hệ thống Foxconn",
-    "totalBonus": 13000000,
-    "totalBonusText": "13.000.000đ",
-    "factoryBonus": 10000000,
-    "factoryBonusText": "10.000.000đ",
+    "badge": "Hệ thống Foxconn • 17TR",
+    "totalBonus": 17000000,
+    "totalBonusText": "17.000.000đ",
+    "factoryBonus": 12000000,
+    "factoryBonusText": "12.000.000đ",
     "factoryDuration": "4 tháng",
-    "zomanBonus": 3000000,
-    "zomanBonusText": "3.000.000đ",
+    "zomanBonus": 5000000,
+    "zomanBonusText": "5.000.000đ",
     "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
+    "effectiveDate": "Áp dụng từ 11/12",
     "image": "assets/factories/pano_fii.jpg",
-    "condition": "Lao động không nghỉ quá 2 ngày / tháng.",
+    "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Foxconn FII",
-      "Tháng 2 thưởng 5TR",
-      "Phúc lợi đầy đủ"
+      "Tháng 2 thưởng 6TR",
+      "Zô Man thưởng 5TR",
+      "KTX & Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Tiền ăn: 1.170.000 VNĐ",
+      "Thâm niên: 200.000 - 700.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Có kí túc xá, xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
         "label": "Tháng 1",
-        "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày kể từ ngày ký hợp đồng",
-        "total": "3.000.000"
+        "factory": "3.000.000",
+        "zoman": "2.000.000",
+        "total": "5.000.000"
       },
       {
         "label": "Tháng 2",
-        "factory": "4.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 02)",
-        "total": "5.000.000"
+        "factory": "5.000.000",
+        "zoman": "1.000.000",
+        "total": "6.000.000"
       },
       {
         "label": "Tháng 3",
         "factory": "2.000.000",
-        "zoman": "1.000.000 sau 30 ngày tiếp theo (tháng thứ 03)",
-        "total": "3.000.000"
+        "zoman": "2.000.000",
+        "total": "4.000.000"
       },
       {
         "label": "Tháng 4",
         "factory": "2.000.000",
         "zoman": "—",
         "total": "2.000.000"
+      }
+    ]
+  },
+  {
+    "id": "fukang",
+    "name": "FUKANG BẮC GIANG",
+    "shortName": "FUKANG",
+    "groupName": "Tập đoàn Foxconn (Công ty TNHH Fukang Technology)",
+    "province": "Bắc Giang",
+    "industrialPark": "KCN Quang Châu, Bắc Giang",
+    "role": "Công nhân sản xuất",
+    "isKeyProject": false,
+    "isHidden": false,
+    "keyRank": 7,
+    "badge": "Foxconn Fukang • 16.5TR",
+    "totalBonus": 16500000,
+    "totalBonusText": "16.500.000đ",
+    "factoryBonus": 12000000,
+    "factoryBonusText": "12.000.000đ",
+    "factoryDuration": "78 công",
+    "zomanBonus": 4500000,
+    "zomanBonusText": "4.500.000đ",
+    "zomanDuration": "60 công",
+    "effectiveDate": "Áp dụng từ 14/12",
+    "image": "assets/factories/pano_fukang.jpg",
+    "condition": "Chi trả theo mốc ngày công thực tế (10 - 20 - 30 - 52 - 60 - 78 công) và còn đi làm đến ngày nhận thưởng.",
+    "tags": [
+      "Thu nhập 9 - 14TR",
+      "Tiền ăn 1.17TR",
+      "KTX & Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Tiền ăn: 1.170.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Thâm niên: 200.000 - 500.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Có kí túc xá, xe đưa đón miễn phí"
+    ],
+    "breakdown": [
+      {
+        "label": "10 – 30 công",
+        "factory": "4.000.000",
+        "zoman": "10 công: 500.000 • 20 công: 500.000 • 30 công: 1.000.000",
+        "total": "6.000.000"
+      },
+      {
+        "label": "52 – 60 công",
+        "factory": "3.000.000",
+        "zoman": "60 công: 2.500.000",
+        "total": "5.500.000"
+      },
+      {
+        "label": "78 công",
+        "factory": "5.000.000",
+        "zoman": "—",
+        "total": "5.000.000"
       }
     ]
   },
@@ -356,23 +473,35 @@ const JOBS_DATA = [
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
     "isHidden": false,
-    "keyRank": 7,
+    "keyRank": 8,
     "badge": "Thưởng ngày công + Hiệu suất",
-    "totalBonus": 17120000,
-    "totalBonusText": "17.120.000đ",
-    "factoryBonus": 12000000,
-    "factoryBonusText": "12.000.000đ",
+    "totalBonus": 14120000,
+    "totalBonusText": "14.120.000đ",
+    "factoryBonus": 10000000,
+    "factoryBonusText": "10.000.000đ",
     "factoryDuration": "5 tháng",
-    "zomanBonus": 5120000,
-    "zomanBonusText": "5.120.000đ",
+    "zomanBonus": 4120000,
+    "zomanBonusText": "4.120.000đ",
     "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
+    "effectiveDate": "Áp dụng từ 30/11",
     "image": "assets/factories/pano_goertek.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Bắc Ninh",
+      "Miễn phí bao ăn",
       "Zô Man thưởng 40K/ngày công",
-      "Thưởng hiệu suất 1TR"
+      "KTX & Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Nhà ở đi lại: 650.000 VNĐ",
+      "Hiệu suất: 200.000 VNĐ",
+      "Trợ cấp nữ: 150.000 VNĐ",
+      "Thâm niên: 100.000 - 1.000.000 VNĐ",
+      "Miễn phí bao ăn",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Có kí túc xá, xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
@@ -390,50 +519,59 @@ const JOBS_DATA = [
     ]
   },
   {
-    "id": "fushan-vh",
-    "name": "FUSHAN VIỆT HÀN",
-    "shortName": "FUSHAN VIỆT HÀN",
-    "groupName": "Fushan Technology (KCN Việt Hàn)",
+    "id": "fushan",
+    "name": "FUSHAN BẮC GIANG",
+    "shortName": "FUSHAN",
+    "groupName": "Nhà máy Fushan Technology",
     "province": "Bắc Giang",
-    "industrialPark": "KCN Việt Hàn, Bắc Giang",
+    "industrialPark": "Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
-    "keyRank": 8,
-    "badge": "KCN Việt Hàn",
-    "totalBonus": 11500000,
-    "totalBonusText": "11.500.000đ",
+    "isHidden": false,
+    "keyRank": 9,
+    "badge": "Áp dụng từ 10/12 • 13TR",
+    "totalBonus": 13000000,
+    "totalBonusText": "13.000.000đ",
     "factoryBonus": 10000000,
     "factoryBonusText": "10.000.000đ",
     "factoryDuration": "4 tháng",
-    "zomanBonus": 1500000,
-    "zomanBonusText": "1.500.000đ",
+    "zomanBonus": 3000000,
+    "zomanBonusText": "3.000.000đ",
     "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
-    "image": "assets/factories/pano_fushan_vh.jpg",
+    "effectiveDate": "Áp dụng từ 10/12",
+    "image": "assets/factories/pano_fushan.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "KCN Việt Hàn",
-      "Tháng 1 thưởng 3.5TR",
-      "Tuyển liên tục"
+      "Thu nhập 9 - 14TR",
+      "Miễn phí 1 bữa ăn",
+      "Zô Man thưởng 3TR"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Phụ cấp nhà ở: 600.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Miễn phí 1 bữa ăn (tăng ca tặng thêm 1 bữa)"
     ],
     "breakdown": [
       {
         "label": "Tháng 1",
-        "factory": "3.000.000",
-        "zoman": "500.000 sau 30 ngày kể từ ngày ký hợp đồng",
-        "total": "3.500.000"
+        "factory": "2.000.000",
+        "zoman": "1.000.000",
+        "total": "3.000.000"
       },
       {
         "label": "Tháng 2",
         "factory": "2.000.000",
-        "zoman": "500.000 sau 30 ngày tiếp theo (tháng thứ 02)",
-        "total": "2.500.000"
+        "zoman": "1.000.000",
+        "total": "3.000.000"
       },
       {
         "label": "Tháng 3",
-        "factory": "2.000.000",
-        "zoman": "500.000 sau 30 ngày tiếp theo (tháng thứ 03)",
-        "total": "2.500.000"
+        "factory": "3.000.000",
+        "zoman": "1.000.000",
+        "total": "4.000.000"
       },
       {
         "label": "Tháng 4",
@@ -449,11 +587,12 @@ const JOBS_DATA = [
     "shortName": "CE-LINK",
     "groupName": "Công ty CE-LINK Việt Nam",
     "province": "Bắc Giang",
-    "industrialPark": "Bắc Giang",
+    "industrialPark": "KCN Vân Trung, Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
-    "keyRank": 9,
-    "badge": "Thưởng sớm từ 15 công",
+    "isHidden": false,
+    "keyRank": 10,
+    "badge": "Lương CB 6TR • Thưởng 15 công",
     "totalBonus": 12500000,
     "totalBonusText": "12.500.000đ",
     "factoryBonus": 11000000,
@@ -466,13 +605,22 @@ const JOBS_DATA = [
     "image": "assets/factories/pano_celink.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
+      "Lương CB 6.0TR",
       "Đạt 15 công thưởng 1TR",
-      "Việc nhẹ",
-      "Bắc Giang"
+      "Trợ cấp ăn 1.22TR"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 6.000.000 VNĐ",
+      "Nhà ở, đi lại: 500.000 VNĐ",
+      "Chuyên cần: 600.000 VNĐ",
+      "Trợ cấp ăn: 1.222.000 VNĐ",
+      "Thâm niên: 1.000.000 VNĐ",
+      "Hỗ trợ làm hồ sơ miễn phí"
     ],
     "breakdown": [
       {
-        "label": "Đủ 15 công",
+        "label": "15 công",
         "factory": "1.000.000",
         "zoman": "—",
         "total": "1.000.000"
@@ -480,19 +628,19 @@ const JOBS_DATA = [
       {
         "label": "Tháng 1",
         "factory": "2.000.000",
-        "zoman": "500.000 sau 30 ngày từ ngày ký hợp đồng",
+        "zoman": "500.000",
         "total": "2.500.000"
       },
       {
         "label": "Tháng 2",
         "factory": "3.000.000",
-        "zoman": "500.000 sau 30 ngày tiếp theo (tháng thứ 02)",
+        "zoman": "500.000",
         "total": "3.500.000"
       },
       {
         "label": "Tháng 3",
         "factory": "3.000.000",
-        "zoman": "500.000 sau 30 ngày tiếp theo (tháng thứ 03)",
+        "zoman": "500.000",
         "total": "3.500.000"
       },
       {
@@ -504,44 +652,60 @@ const JOBS_DATA = [
     ]
   },
   {
-    "id": "sunwoda",
-    "name": "SUNWODA BẮC GIANG",
-    "shortName": "SUNWODA",
-    "groupName": "Công ty TNHH Sunwoda Việt Nam",
+    "id": "fushan-vh",
+    "name": "FUSHAN VIỆT HÀN",
+    "shortName": "FUSHAN VIỆT HÀN",
+    "groupName": "FIH Fushan Technology (KCN Việt Hàn)",
     "province": "Bắc Giang",
-    "industrialPark": "KCN Vân Trung / Bắc Giang",
+    "industrialPark": "KCN Việt Hàn, Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
-    "keyRank": 10,
-    "badge": "Thưởng cao nhất 18TR",
-    "totalBonus": 18000000,
-    "totalBonusText": "18.000.000đ",
-    "factoryBonus": 14000000,
-    "factoryBonusText": "14.000.000đ",
-    "factoryDuration": "5 tháng",
-    "zomanBonus": 4000000,
-    "zomanBonusText": "4.000.000đ",
+    "isHidden": false,
+    "keyRank": 11,
+    "badge": "KCN Việt Hàn • 3 tháng",
+    "totalBonus": 11500000,
+    "totalBonusText": "11.500.000đ",
+    "factoryBonus": 10000000,
+    "factoryBonusText": "10.000.000đ",
+    "factoryDuration": "3 tháng",
+    "zomanBonus": 1500000,
+    "zomanBonusText": "1.500.000đ",
     "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
-    "image": "assets/factories/pano_sunwoda.jpg",
+    "effectiveDate": "Áp dụng từ 30/11",
+    "image": "assets/factories/pano_fushan_vh.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Thưởng tổng 18 triệu",
-      "Zô Man thưởng 4 triệu",
-      "Tuyển gấp"
+      "Tháng 1 thưởng 4.5TR",
+      "Miễn phí 1 bữa ăn",
+      "KTX & Xe đưa đón miễn phí"
+    ],
+    "benefits": [
+      "Thu nhập: 9 - 14.000.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Tiền ăn: Miễn phí 1 bữa (tăng ca tặng thêm 1 bữa)",
+      "Hỗ trợ làm hồ sơ miễn phí",
+      "Có kí túc xá, xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
-        "label": "Thưởng Nhà máy (5 tháng)",
-        "factory": "14.000.000",
-        "zoman": "Chi trả theo các mốc thâm niên nhà máy",
-        "total": "14.000.000"
+        "label": "Tháng 1",
+        "factory": "4.000.000",
+        "zoman": "500.000",
+        "total": "4.500.000"
       },
       {
-        "label": "Thưởng Zô Man (3 tháng)",
-        "factory": "—",
-        "zoman": "Tổng thưởng Zô Man lên đến 4.000.000 trong 3 tháng",
-        "total": "4.000.000"
+        "label": "Tháng 2",
+        "factory": "3.000.000",
+        "zoman": "500.000",
+        "total": "3.500.000"
+      },
+      {
+        "label": "Tháng 3",
+        "factory": "3.000.000",
+        "zoman": "500.000",
+        "total": "3.500.000"
       }
     ]
   }
@@ -554,19 +718,19 @@ const FAQS_DATA = [
   },
   {
     "q": "Thưởng Nhà máy và Thưởng Zô Man khác nhau như thế nào?",
-    "a": "Khi đi làm qua Zô Man, bạn nhận được 2 khoản thưởng song song: (1) Thưởng từ Nhà máy chi trả theo mốc thâm niên (3–5 tháng), và (2) Thưởng cộng thêm từ Zô Man (thường trả sau 7 ngày công hoặc sau mỗi 30 ngày kể từ ngày ký hợp đồng). Cả hai khoản được công khai minh bạch trong bảng chi tiết từng nhà máy."
+    "a": "Khi đi làm qua Zô Man, bạn nhận được 2 khoản thưởng song song: (1) Thưởng từ Nhà máy chi trả theo mốc ngày công hoặc thâm niên (3–5 tháng), và (2) Thưởng cộng thêm từ Zô Man (chi trả sớm từ 10 – 20 – 30 ngày công hoặc từng tháng). Cả hai khoản được công khai minh bạch trong bảng chi tiết từng nhà máy."
   },
   {
     "q": "Điều kiện để nhận đủ các mốc thưởng là gì?",
-    "a": "Thông thường người lao động nghỉ tối đa 02 ngày/tháng (không nghỉ không phép) và vẫn đang làm việc tại nhà máy đến ngày chi trả thưởng. Một số nhà máy như Luxshare Quang Châu tính theo mốc cộng dồn 26-52-78 ngày công trong 100 ngày từ lúc đào tạo."
+    "a": "Người lao động đi làm đạt đủ các mốc ngày công hoặc thâm niên theo từng nhà máy (thông thường nghỉ tối đa 02 ngày/tháng, không nghỉ không phép) và vẫn đang làm việc tại nhà máy đến ngày chi trả thưởng."
   },
   {
     "q": "Đi làm công nhân sản xuất cần chuẩn bị hồ sơ gì?",
-    "a": "Bạn chỉ cần mang CCCD bản gốc còn hạn sử dụng để đăng ký và phỏng vấn ngay. Khi trúng tuyển nhận việc, nhân sự Zô Man sẽ hướng dẫn chi tiết hồ sơ bổ sung (CCCD photo công chứng, ảnh thẻ, giấy khám sức khỏe...) tùy theo từng nhà máy."
+    "a": "Bạn chỉ cần mang CCCD bản gốc còn hạn sử dụng để đăng ký và phỏng vấn ngay. Khi trúng tuyển nhận việc, nhân sự Zô Man sẽ hỗ trợ làm hồ sơ miễn phí tùy theo yêu cầu từng nhà máy."
   },
   {
     "q": "Người lao động ở tỉnh xa đến có được hỗ trợ chỗ ở và xe đưa đón không?",
-    "a": "Có. Zô Man hỗ trợ tìm kiếm phòng trọ sạch sẽ, an ninh gần KCN hoàn toàn miễn phí và có xe đưa đón đi phỏng vấn. Ngoài ra, nhiều nhà máy đối tác còn có Ký túc xá đầy đủ tiện nghi và xe đưa đón công nhân theo tuyến."
+    "a": "Có. Zô Man hỗ trợ tìm kiếm phòng trọ sạch sẽ, an ninh gần KCN hoàn toàn miễn phí và có xe đưa đón đi phỏng vấn. Ngoài ra, nhiều nhà máy đối tác còn có Ký túc xá đầy đủ tiện nghi và xe đưa đón miễn phí."
   },
   {
     "q": "Tôi muốn giới thiệu bạn bè hoặc người thân đi làm cùng có được không?",

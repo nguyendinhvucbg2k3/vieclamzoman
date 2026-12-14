@@ -1771,6 +1771,15 @@ body.is-admin .site-header {
   color: var(--red-900);
 }
 
+.admin-btn-green {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.admin-btn-green:hover {
+  background: #059669;
+}
+
 .admin-btn-light {
   background: #FFFFFF;
   color: var(--ink);
