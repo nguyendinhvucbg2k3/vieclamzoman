@@ -1,6 +1,6 @@
 /**
  * CẤU HÌNH & DỮ LIỆU CHÍNH THỨC — VIỆC LÀM ZÔ MAN
- * Cập nhật chính sách thưởng & chế độ đãi ngộ mới nhất (Zô Man_ Thưởng 2 — 14/12)
+ * Cập nhật danh sách 11 công ty theo thứ tự mới (15/12)
  */
 
 const SITE_CONFIG = {
@@ -27,7 +27,7 @@ const JOBS_DATA = [
     "id": "newwing",
     "name": "NEWWING BẮC GIANG",
     "shortName": "NEWWING",
-    "groupName": "Tập đoàn Foxconn (New Wing Interconnect Technology)",
+    "groupName": "Tập đoàn Foxconn (Công ty TNHH New Wing Interconnect Technology Bắc Giang)",
     "province": "Bắc Giang",
     "industrialPark": "KCN Vân Trung / Bắc Giang",
     "role": "Công nhân sản xuất",
@@ -86,9 +86,9 @@ const JOBS_DATA = [
   },
   {
     "id": "luxshare",
-    "name": "LUXSHARE VT & QC",
-    "shortName": "LUXSHARE VT & QC",
-    "groupName": "Luxshare-ICT Việt Nam (Vân Trung & Quang Châu)",
+    "name": "LUXSHARE-ICT VÂN TRUNG & QUANG CHÂU",
+    "shortName": "LUXSHARE-ICT",
+    "groupName": "Công ty TNHH Luxshare-ICT Việt Nam (Vân Trung & Quang Châu)",
     "province": "Bắc Giang",
     "industrialPark": "KCN Vân Trung & Quang Châu",
     "role": "Công nhân sản xuất",
@@ -269,58 +269,61 @@ const JOBS_DATA = [
     ]
   },
   {
-    "id": "sunwoda",
-    "name": "SUNWODA BẮC GIANG",
-    "shortName": "SUNWODA",
-    "groupName": "Công ty TNHH Sunwoda Việt Nam",
+    "id": "fuyu",
+    "name": "FUYU BẮC GIANG",
+    "shortName": "FUYU",
+    "groupName": "Tập đoàn Foxconn (Công ty TNHH Fuyu Precision Component)",
     "province": "Bắc Giang",
-    "industrialPark": "KCN Vân Trung / Bắc Giang",
+    "industrialPark": "KCN Quang Châu, Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
     "isHidden": false,
     "keyRank": 5,
-    "badge": "Thưởng cao nhất • 18TR",
-    "totalBonus": 18000000,
-    "totalBonusText": "18.000.000đ",
-    "factoryBonus": 14000000,
-    "factoryBonusText": "14.000.000đ",
-    "factoryDuration": "5 tháng",
-    "zomanBonus": 4000000,
-    "zomanBonusText": "4.000.000đ",
+    "badge": "Hệ thống Foxconn • 17TR",
+    "totalBonus": 17000000,
+    "totalBonusText": "17.000.000đ",
+    "factoryBonus": 12000000,
+    "factoryBonusText": "12.000.000đ",
+    "factoryDuration": "4 tháng",
+    "zomanBonus": 5000000,
+    "zomanBonusText": "5.000.000đ",
     "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 12/11",
-    "image": "assets/factories/pano_sunwoda.jpg",
+    "effectiveDate": "Áp dụng từ 11/12",
+    "image": "assets/factories/pano_fii.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Tháng 1 thưởng 6TR",
-      "Lương CB 5.8TR",
-      "Xe đưa đón miễn phí"
+      "Tháng 2 thưởng 6TR",
+      "Zô Man thưởng 5TR",
+      "KTX & Xe đưa đón miễn phí"
     ],
     "benefits": [
       "Thu nhập: 9 - 14.000.000 VNĐ",
-      "Lương cơ bản: 5.800.000 VNĐ",
-      "Phụ cấp: 1.500.000 VNĐ",
-      "Hiệu suất: 400.000 - 1.400.000 VNĐ",
+      "Lương cơ bản: 5.700.000 VNĐ",
+      "Nhà ở: 600.000 VNĐ",
+      "Chuyên cần: 500.000 VNĐ",
+      "Xăng xe: 300.000 VNĐ",
+      "Tiền ăn: 1.170.000 VNĐ",
+      "Thâm niên: 200.000 - 700.000 VNĐ",
       "Hỗ trợ làm hồ sơ miễn phí",
-      "Xe đưa đón miễn phí"
+      "Có kí túc xá, xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
         "label": "Tháng 1",
-        "factory": "4.000.000",
+        "factory": "3.000.000",
         "zoman": "2.000.000",
-        "total": "6.000.000"
+        "total": "5.000.000"
       },
       {
         "label": "Tháng 2",
-        "factory": "3.000.000",
+        "factory": "5.000.000",
         "zoman": "1.000.000",
-        "total": "4.000.000"
+        "total": "6.000.000"
       },
       {
         "label": "Tháng 3",
-        "factory": "3.000.000",
-        "zoman": "1.000.000",
+        "factory": "2.000.000",
+        "zoman": "2.000.000",
         "total": "4.000.000"
       },
       {
@@ -328,22 +331,16 @@ const JOBS_DATA = [
         "factory": "2.000.000",
         "zoman": "—",
         "total": "2.000.000"
-      },
-      {
-        "label": "Tháng 5",
-        "factory": "2.000.000",
-        "zoman": "—",
-        "total": "2.000.000"
       }
     ]
   },
   {
-    "id": "fii",
-    "name": "FII BẮC GIANG",
-    "shortName": "FII",
-    "groupName": "Foxconn Industrial Internet (FII)",
+    "id": "fulian",
+    "name": "FULIAN BẮC GIANG",
+    "shortName": "FULIAN",
+    "groupName": "Tập đoàn Foxconn (Công ty TNHH Fulian Precision Technology Component)",
     "province": "Bắc Giang",
-    "industrialPark": "KCN Quang Châu / Đình Trám",
+    "industrialPark": "KCN Quang Châu, Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
     "isHidden": false,
@@ -522,9 +519,9 @@ const JOBS_DATA = [
     "id": "fushan",
     "name": "FUSHAN BẮC GIANG",
     "shortName": "FUSHAN",
-    "groupName": "Nhà máy Fushan Technology",
+    "groupName": "Công ty TNHH Fushan Technology Việt Nam",
     "province": "Bắc Giang",
-    "industrialPark": "Bắc Giang",
+    "industrialPark": "KCN Việt Hàn, Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
     "isHidden": false,
@@ -585,7 +582,7 @@ const JOBS_DATA = [
     "id": "celink",
     "name": "CE-LINK BẮC GIANG",
     "shortName": "CE-LINK",
-    "groupName": "Công ty CE-LINK Việt Nam",
+    "groupName": "Công ty TNHH CE-LINK Việt Nam",
     "province": "Bắc Giang",
     "industrialPark": "KCN Vân Trung, Bắc Giang",
     "role": "Công nhân sản xuất",
@@ -652,60 +649,71 @@ const JOBS_DATA = [
     ]
   },
   {
-    "id": "fushan-vh",
-    "name": "FUSHAN VIỆT HÀN",
-    "shortName": "FUSHAN VIỆT HÀN",
-    "groupName": "FIH Fushan Technology (KCN Việt Hàn)",
+    "id": "sunwoda",
+    "name": "SUNWODA BẮC GIANG",
+    "shortName": "SUNWODA",
+    "groupName": "Công ty TNHH Sunwoda Việt Nam",
     "province": "Bắc Giang",
-    "industrialPark": "KCN Việt Hàn, Bắc Giang",
+    "industrialPark": "KCN Vân Trung / Bắc Giang",
     "role": "Công nhân sản xuất",
     "isKeyProject": false,
     "isHidden": false,
     "keyRank": 11,
-    "badge": "KCN Việt Hàn • 3 tháng",
-    "totalBonus": 11500000,
-    "totalBonusText": "11.500.000đ",
-    "factoryBonus": 10000000,
-    "factoryBonusText": "10.000.000đ",
-    "factoryDuration": "3 tháng",
-    "zomanBonus": 1500000,
-    "zomanBonusText": "1.500.000đ",
+    "badge": "Thưởng cao nhất • 18TR",
+    "totalBonus": 18000000,
+    "totalBonusText": "18.000.000đ",
+    "factoryBonus": 14000000,
+    "factoryBonusText": "14.000.000đ",
+    "factoryDuration": "5 tháng",
+    "zomanBonus": 4000000,
+    "zomanBonusText": "4.000.000đ",
     "zomanDuration": "3 tháng",
-    "effectiveDate": "Áp dụng từ 30/11",
-    "image": "assets/factories/pano_fushan_vh.jpg",
+    "effectiveDate": "Áp dụng từ 12/11",
+    "image": "assets/factories/pano_sunwoda.jpg",
     "condition": "Nghỉ tối đa 02 ngày/tháng và còn đi làm đến ngày nhận thưởng.",
     "tags": [
-      "Tháng 1 thưởng 4.5TR",
-      "Miễn phí 1 bữa ăn",
-      "KTX & Xe đưa đón miễn phí"
+      "Tháng 1 thưởng 6TR",
+      "Lương CB 5.8TR",
+      "Xe đưa đón miễn phí"
     ],
     "benefits": [
       "Thu nhập: 9 - 14.000.000 VNĐ",
-      "Lương cơ bản: 5.700.000 VNĐ",
-      "Nhà ở: 600.000 VNĐ",
-      "Xăng xe: 300.000 VNĐ",
-      "Tiền ăn: Miễn phí 1 bữa (tăng ca tặng thêm 1 bữa)",
+      "Lương cơ bản: 5.800.000 VNĐ",
+      "Phụ cấp: 1.500.000 VNĐ",
+      "Hiệu suất: 400.000 - 1.400.000 VNĐ",
       "Hỗ trợ làm hồ sơ miễn phí",
-      "Có kí túc xá, xe đưa đón miễn phí"
+      "Xe đưa đón miễn phí"
     ],
     "breakdown": [
       {
         "label": "Tháng 1",
         "factory": "4.000.000",
-        "zoman": "500.000",
-        "total": "4.500.000"
+        "zoman": "2.000.000",
+        "total": "6.000.000"
       },
       {
         "label": "Tháng 2",
         "factory": "3.000.000",
-        "zoman": "500.000",
-        "total": "3.500.000"
+        "zoman": "1.000.000",
+        "total": "4.000.000"
       },
       {
         "label": "Tháng 3",
         "factory": "3.000.000",
-        "zoman": "500.000",
-        "total": "3.500.000"
+        "zoman": "1.000.000",
+        "total": "4.000.000"
+      },
+      {
+        "label": "Tháng 4",
+        "factory": "2.000.000",
+        "zoman": "—",
+        "total": "2.000.000"
+      },
+      {
+        "label": "Tháng 5",
+        "factory": "2.000.000",
+        "zoman": "—",
+        "total": "2.000.000"
       }
     ]
   }

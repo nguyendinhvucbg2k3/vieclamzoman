@@ -5,7 +5,7 @@
 
 (function () {
   const ADMIN_CRED_SHA256 = "e3941dc5c59f312566cc101b2ccbeb49e263917e5761ad3bcce4a4281c7e52a1";
-  const STORAGE_KEY_JOBS = "zoman_jobs_data_v3_1412";
+  const STORAGE_KEY_JOBS = "zoman_jobs_data_v4_1512";
   const STORAGE_KEY_WEBHOOK = "zoman_sheet_webhook_v1";
   const SESSION_KEY_ADMIN = "zoman_admin_session_v1";
 
@@ -89,6 +89,8 @@
     "goertek": "assets/factories/pano_goertek.jpg",
     "fushan": "assets/factories/pano_fushan.jpg",
     "fii": "assets/factories/pano_fii.jpg",
+    "fuyu": "assets/factories/pano_fii.jpg",
+    "fulian": "assets/factories/pano_fii.jpg",
     "celink": "assets/factories/pano_celink.jpg",
     "fushan-vh": "assets/factories/pano_fushan_vh.jpg"
   };
@@ -449,13 +451,68 @@
     return list;
   }
 
+  function isCardReorderEnabled() {
+    return (
+      state.isAdmin &&
+      state.sortBy === "priority" &&
+      state.filter === "all" &&
+      state.province === "all" &&
+      state.minBonus === 0 &&
+      !state.keyword.trim()
+    );
+  }
+
+  function normalizeJobRanks() {
+    jobsList.forEach((job, idx) => {
+      job.keyRank = idx + 1;
+    });
+  }
+
+  async function reorderJobsByIds(draggedId, targetId) {
+    if (!draggedId || !targetId || draggedId === targetId) return;
+    jobsList.sort((a, b) => (a.keyRank || 99) - (b.keyRank || 99));
+    const fromIdx = jobsList.findIndex((j) => j.id === draggedId);
+    const toIdx = jobsList.findIndex((j) => j.id === targetId);
+    if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return;
+    const [moved] = jobsList.splice(fromIdx, 1);
+    jobsList.splice(toIdx, 0, moved);
+    normalizeJobRanks();
+    await persistJobsData(`Đổi vị trí ${moved.shortName || moved.name} -> #${toIdx + 1}`);
+  }
+
+  async function moveJobByStep(jobId, delta) {
+    jobsList.sort((a, b) => (a.keyRank || 99) - (b.keyRank || 99));
+    const fromIdx = jobsList.findIndex((j) => j.id === jobId);
+    if (fromIdx < 0) return;
+    const toIdx = Math.max(0, Math.min(jobsList.length - 1, fromIdx + delta));
+    if (fromIdx === toIdx) return;
+    const [moved] = jobsList.splice(fromIdx, 1);
+    jobsList.splice(toIdx, 0, moved);
+    normalizeJobRanks();
+    await persistJobsData(`Đổi vị trí ${moved.shortName || moved.name} -> #${toIdx + 1}`);
+  }
+
   function renderJobsGrid() {
     const totalPool = getPublicOrAdminJobs().length;
     const filtered = getFilteredJobs();
+    const canDrag = isCardReorderEnabled();
     jobsCountLabel.textContent = `Đang hiển thị ${filtered.length}/${totalPool} dự án`;
+
+    const reorderBannerHtml = state.isAdmin
+      ? canDrag
+        ? `<div class="admin-reorder-banner">
+            <span>✋ <strong>Chế độ sắp xếp vị trí đang bật:</strong> Kéo thả trực tiếp các thẻ công ty bên dưới (hoặc bấm <strong>◀ ▶</strong>) để thay đổi vị trí hiển thị.</span>
+            <button type="button" class="btn btn-outline js-open-bulk-order" style="padding:6px 12px; font-size:12px; background:#FFFFFF; color:var(--ink);">⇅ Sắp xếp dạng bảng</button>
+          </div>`
+        : `<div class="admin-reorder-banner">
+            <span>ℹ️ Bạn đang lọc hoặc sắp xếp theo tiêu chí khác. Về chế độ mặc định để kéo thả trực tiếp vị trí các công ty.</span>
+            <button type="button" class="btn btn-primary js-reset-for-drag" style="padding:6px 12px; font-size:12px;">Về mặc định để kéo thả</button>
+          </div>`
+      : "";
 
     if (filtered.length === 0) {
       jobsGrid.innerHTML = `
+        ${reorderBannerHtml}
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3 style="font-size:18px; margin-bottom:6px;">Không tìm thấy nhà máy khớp bộ lọc hiện tại</h3>
           <p style="font-size:14px; color:var(--gray-500); margin-bottom:14px;">Bạn có thể xóa bộ lọc để xem toàn bộ dự án hoặc gọi trực tiếp 0325.515.068 để được tư vấn theo khu vực mong muốn.</p>
@@ -467,10 +524,23 @@
       return;
     }
 
-    jobsGrid.innerHTML = filtered
-      .map(
-        (job) => `
-      <article class="job-card ${job.isHidden ? "is-hidden-job" : ""}">
+    jobsGrid.innerHTML =
+      reorderBannerHtml +
+      filtered
+        .map(
+          (job, idx) => `
+      <article class="job-card ${job.isHidden ? "is-hidden-job" : ""} ${canDrag ? "is-draggable" : ""}" data-job-id="${esc(job.id)}" ${canDrag ? 'draggable="true"' : ""}>
+        ${
+          canDrag
+            ? `<div class="admin-drag-bar">
+                <span class="admin-drag-handle" title="Giữ chuột và kéo sang vị trí mong muốn">⠿ Vị trí #${idx + 1} • Kéo đổi chỗ</span>
+                <span class="admin-move-btns">
+                  <button type="button" class="admin-move-btn js-card-move-prev" data-id="${esc(job.id)}" title="Đẩy lên trước" ${idx === 0 ? "disabled" : ""}>◀</button>
+                  <button type="button" class="admin-move-btn js-card-move-next" data-id="${esc(job.id)}" title="Đẩy xuống sau" ${idx === filtered.length - 1 ? "disabled" : ""}>▶</button>
+                </span>
+              </div>`
+            : ""
+        }
         <div class="job-top">
           <img src="${esc(job.image)}" alt="${esc(job.name)}" class="job-thumb" loading="lazy">
           <div class="job-head-info">
@@ -478,6 +548,7 @@
               job.isHidden ? "Đang ẩn" : job.badge || "Đang tuyển"
             )}</span>
             <h3 class="job-card-title">${esc(job.name)}</h3>
+            <div class="job-card-group" title="${esc(job.groupName || "")}">${esc(job.groupName || "")}</div>
             <div class="job-card-loc">📍 ${esc(job.industrialPark)} • ${esc(job.province)}</div>
           </div>
           ${
@@ -507,9 +578,87 @@
         </div>
       </article>
     `
-      )
-      .join("");
+        )
+        .join("");
   }
+
+  // Drag & Drop handlers on Landing Page Jobs Grid (Admin Mode)
+  let draggedGridJobId = null;
+
+  jobsGrid.addEventListener("dragstart", (e) => {
+    if (!isCardReorderEnabled()) return;
+    const card = e.target.closest(".job-card[data-job-id]");
+    if (!card) return;
+    draggedGridJobId = card.dataset.jobId;
+    card.classList.add("is-dragging");
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", draggedGridJobId);
+    }
+  });
+
+  jobsGrid.addEventListener("dragover", (e) => {
+    if (!draggedGridJobId || !isCardReorderEnabled()) return;
+    const card = e.target.closest(".job-card[data-job-id]");
+    if (!card || card.dataset.jobId === draggedGridJobId) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+    jobsGrid.querySelectorAll(".job-card.is-drag-over").forEach((el) => {
+      if (el !== card) el.classList.remove("is-drag-over");
+    });
+    card.classList.add("is-drag-over");
+  });
+
+  jobsGrid.addEventListener("dragleave", (e) => {
+    const card = e.target.closest(".job-card[data-job-id]");
+    if (card && !card.contains(e.relatedTarget)) {
+      card.classList.remove("is-drag-over");
+    }
+  });
+
+  jobsGrid.addEventListener("drop", async (e) => {
+    if (!draggedGridJobId || !isCardReorderEnabled()) return;
+    const card = e.target.closest(".job-card[data-job-id]");
+    e.preventDefault();
+    const sourceId = draggedGridJobId;
+    const targetId = card ? card.dataset.jobId : null;
+    draggedGridJobId = null;
+    jobsGrid.querySelectorAll(".job-card.is-dragging, .job-card.is-drag-over").forEach((el) => {
+      el.classList.remove("is-dragging", "is-drag-over");
+    });
+    if (targetId && sourceId !== targetId) {
+      await reorderJobsByIds(sourceId, targetId);
+    }
+  });
+
+  jobsGrid.addEventListener("dragend", () => {
+    draggedGridJobId = null;
+    jobsGrid.querySelectorAll(".job-card.is-dragging, .job-card.is-drag-over").forEach((el) => {
+      el.classList.remove("is-dragging", "is-drag-over");
+    });
+  });
+
+  jobsGrid.addEventListener("click", async (e) => {
+    const resetDragBtn = e.target.closest(".js-reset-for-drag");
+    if (resetDragBtn) {
+      resetAllFilters();
+      return;
+    }
+    const openBulkOrderBtn = e.target.closest(".js-open-bulk-order");
+    if (openBulkOrderBtn && state.isAdmin) {
+      openAdminDashboard();
+      return;
+    }
+    const prevBtn = e.target.closest(".js-card-move-prev");
+    if (prevBtn && isCardReorderEnabled()) {
+      await moveJobByStep(prevBtn.dataset.id, -1);
+      return;
+    }
+    const nextBtn = e.target.closest(".js-card-move-next");
+    if (nextBtn && isCardReorderEnabled()) {
+      await moveJobByStep(nextBtn.dataset.id, 1);
+    }
+  });
 
   function resetAllFilters() {
     state.filter = "all";
@@ -776,7 +925,13 @@
         const res = await fetch(url, { method: "GET", mode: "cors", credentials: "omit" });
         if (res.ok) {
           const json = await res.json();
-          if (json && Array.isArray(json.jobs) && json.jobs.length > 0 && json.jobs.some((j) => Array.isArray(j.benefits) && j.benefits.length > 0)) {
+          if (
+            json &&
+            Array.isArray(json.jobs) &&
+            json.jobs.length > 0 &&
+            json.jobs.some((j) => j.id === "fuyu" || j.id === "fulian") &&
+            json.jobs.some((j) => Array.isArray(j.benefits) && j.benefits.length > 0)
+          ) {
             jobsList = upgradeLegacyImages(json.jobs);
             localStorage.setItem(STORAGE_KEY_JOBS, JSON.stringify(jobsList));
             renderAllSections();
@@ -853,11 +1008,35 @@
     document.body.style.overflow = "";
   }
 
+  function refreshBulkRowNumbers() {
+    const rows = Array.from(adminBulkTbody.querySelectorAll("tr"));
+    rows.forEach((tr, i) => {
+      const posInput = tr.querySelector(".js-bulk-pos");
+      if (posInput) {
+        posInput.max = String(rows.length);
+        posInput.value = String(i + 1);
+      }
+    });
+  }
+
   function renderAdminBulkTable() {
+    jobsList.sort((a, b) => (a.keyRank || 99) - (b.keyRank || 99));
+    normalizeJobRanks();
+
     adminBulkTbody.innerHTML = jobsList
       .map(
         (job, idx) => `
-      <tr data-idx="${idx}">
+      <tr data-job-id="${esc(job.id)}" draggable="true">
+        <td>
+          <div class="bulk-pos-cell">
+            <span class="bulk-drag-handle" title="Kéo thả dòng để đổi vị trí">⠿</span>
+            <input type="number" class="bulk-pos-input js-bulk-pos" min="1" max="${jobsList.length}" value="${idx + 1}" title="Nhập số thứ tự vị trí">
+            <span class="bulk-move-stack">
+              <button type="button" class="bulk-move-btn js-bulk-up" title="Đẩy lên">▲</button>
+              <button type="button" class="bulk-move-btn js-bulk-down" title="Đẩy xuống">▼</button>
+            </span>
+          </div>
+        </td>
         <td style="text-align:center;">
           <input type="checkbox" class="js-bulk-visible" ${!job.isHidden ? "checked" : ""} title="Bật/tắt hiển thị trên web">
         </td>
@@ -903,6 +1082,90 @@
       zmIn.addEventListener("input", recalc);
     });
   }
+
+  // Drag & Drop + Up/Down + Numeric Position Reorder inside Admin Bulk Table
+  let draggedBulkRow = null;
+
+  adminBulkTbody.addEventListener("dragstart", (e) => {
+    const tr = e.target.closest("tr[data-job-id]");
+    if (!tr) return;
+    // Allow normal text selection inside input fields
+    if (e.target && e.target.tagName === "INPUT") {
+      e.preventDefault();
+      return;
+    }
+    draggedBulkRow = tr;
+    tr.classList.add("is-dragging");
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", tr.dataset.jobId || "");
+    }
+  });
+
+  adminBulkTbody.addEventListener("dragover", (e) => {
+    if (!draggedBulkRow) return;
+    const tr = e.target.closest("tr[data-job-id]");
+    if (!tr || tr === draggedBulkRow) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+    adminBulkTbody.querySelectorAll("tr.is-drag-over").forEach((el) => {
+      if (el !== tr) el.classList.remove("is-drag-over");
+    });
+    tr.classList.add("is-drag-over");
+  });
+
+  adminBulkTbody.addEventListener("dragleave", (e) => {
+    const tr = e.target.closest("tr[data-job-id]");
+    if (tr && !tr.contains(e.relatedTarget)) {
+      tr.classList.remove("is-drag-over");
+    }
+  });
+
+  adminBulkTbody.addEventListener("drop", (e) => {
+    if (!draggedBulkRow) return;
+    const targetTr = e.target.closest("tr[data-job-id]");
+    e.preventDefault();
+    if (targetTr && targetTr !== draggedBulkRow) {
+      const rows = Array.from(adminBulkTbody.querySelectorAll("tr"));
+      const fromIdx = rows.indexOf(draggedBulkRow);
+      const toIdx = rows.indexOf(targetTr);
+      if (fromIdx < toIdx) {
+        targetTr.after(draggedBulkRow);
+      } else {
+        targetTr.before(draggedBulkRow);
+      }
+      refreshBulkRowNumbers();
+    }
+    adminBulkTbody.querySelectorAll("tr.is-dragging, tr.is-drag-over").forEach((el) => {
+      el.classList.remove("is-dragging", "is-drag-over");
+    });
+    draggedBulkRow = null;
+  });
+
+  adminBulkTbody.addEventListener("dragend", () => {
+    adminBulkTbody.querySelectorAll("tr.is-dragging, tr.is-drag-over").forEach((el) => {
+      el.classList.remove("is-dragging", "is-drag-over");
+    });
+    draggedBulkRow = null;
+  });
+
+  adminBulkTbody.addEventListener("change", (e) => {
+    const posInput = e.target.closest(".js-bulk-pos");
+    if (!posInput) return;
+    const tr = posInput.closest("tr");
+    const rows = Array.from(adminBulkTbody.querySelectorAll("tr"));
+    const targetPos = Math.max(1, Math.min(rows.length, Math.round(Number(posInput.value) || 1)));
+    const targetIdx = targetPos - 1;
+    const currentIdx = rows.indexOf(tr);
+    if (currentIdx !== targetIdx && rows[targetIdx]) {
+      if (currentIdx < targetIdx) {
+        rows[targetIdx].after(tr);
+      } else {
+        rows[targetIdx].before(tr);
+      }
+    }
+    refreshBulkRowNumbers();
+  });
 
   // Google Sheets Config & Live Diagnostics Modal
   const adminSheetModal = document.getElementById("admin-sheet-modal");
@@ -1046,6 +1309,26 @@
   });
 
   adminBulkTbody.addEventListener("click", (e) => {
+    const upBtn = e.target.closest(".js-bulk-up");
+    if (upBtn) {
+      const tr = upBtn.closest("tr");
+      if (tr && tr.previousElementSibling) {
+        tr.previousElementSibling.before(tr);
+        refreshBulkRowNumbers();
+      }
+      return;
+    }
+
+    const downBtn = e.target.closest(".js-bulk-down");
+    if (downBtn) {
+      const tr = downBtn.closest("tr");
+      if (tr && tr.nextElementSibling) {
+        tr.nextElementSibling.after(tr);
+        refreshBulkRowNumbers();
+      }
+      return;
+    }
+
     const detailBtn = e.target.closest(".js-bulk-open-detail");
     if (detailBtn) {
       closeAdminDashboard();
@@ -1054,10 +1337,12 @@
   });
 
   adminBulkSaveBtn.addEventListener("click", async () => {
-    const rows = adminBulkTbody.querySelectorAll("tr");
-    rows.forEach((tr) => {
-      const idx = Number(tr.dataset.idx);
-      const job = jobsList[idx];
+    const rows = Array.from(adminBulkTbody.querySelectorAll("tr"));
+    const reordered = [];
+
+    rows.forEach((tr, newIdx) => {
+      const jobId = tr.dataset.jobId;
+      const job = jobsList.find((j) => j.id === jobId);
       if (!job) return;
       const isVisible = tr.querySelector(".js-bulk-visible").checked;
       const province = tr.querySelector(".js-bulk-province").value.trim() || job.province;
@@ -1067,6 +1352,7 @@
       const effDate = tr.querySelector(".js-bulk-date").value.trim();
       const isKey = tr.querySelector(".js-bulk-key").checked;
 
+      job.keyRank = newIdx + 1;
       job.isHidden = !isVisible;
       job.province = province;
       job.factoryBonus = fac;
@@ -1077,9 +1363,14 @@
       job.totalBonusText = formatVnd(tot);
       job.effectiveDate = effDate;
       job.isKeyProject = isKey;
+      reordered.push(job);
     });
 
-    await persistJobsData("Bảng thưởng các công ty");
+    if (reordered.length > 0) {
+      jobsList = reordered;
+    }
+
+    await persistJobsData("Vị trí & bảng thưởng các công ty");
     closeAdminDashboard();
   });
 
@@ -1226,6 +1517,7 @@
       .filter(Boolean);
 
     const existingIdx = jobsList.findIndex((j) => j.id === id);
+    const existingJob = existingIdx >= 0 ? jobsList[existingIdx] : null;
     const updatedObj = {
       id,
       name,
@@ -1236,7 +1528,8 @@
       role: "Công nhân sản xuất",
       isKeyProject: document.getElementById("edit-isKeyProject").checked,
       isHidden: document.getElementById("edit-isHidden").checked,
-      keyRank: existingIdx >= 0 ? jobsList[existingIdx].keyRank : jobsList.length + 1,
+      keyRank: existingJob ? existingJob.keyRank : jobsList.length + 1,
+      ...(existingJob && existingJob.flagshipRank ? { flagshipRank: existingJob.flagshipRank } : {}),
       badge: document.getElementById("edit-badge").value.trim() || "Đang tuyển",
       totalBonus: tot,
       totalBonusText: formatVnd(tot),
@@ -1250,6 +1543,7 @@
       image: document.getElementById("edit-image").value,
       condition: document.getElementById("edit-condition").value.trim() || "Còn đi làm đến ngày nhận thưởng.",
       tags: tags.length > 0 ? tags : ["Công nhân sản xuất"],
+      ...(existingJob && Array.isArray(existingJob.benefits) ? { benefits: existingJob.benefits } : {}),
       breakdown
     };
 
